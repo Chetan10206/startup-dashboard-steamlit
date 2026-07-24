@@ -1,8 +1,13 @@
 import  streamlit as st
 import pandas as pd
 
-df=pd.read_csv('startup_funding.csv')
-df["Investors Name"]=df["Investors Name"].fillna("undisclosed")
+df=pd.read_csv('startup_funding_cleaned_inr_crore.csv')
+
+df.drop(columns=['Remarks','amount'],inplace=True)
+
+df.dropna(subset=['StartUp','date','Investor','City','vertical','Round'],inplace=True)
+print(df.info())
+
 
 st.sidebar.title('Startup Dashboard')
 
